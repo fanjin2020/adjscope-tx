@@ -40,6 +40,10 @@ No per-replicate export, narrative report or review archive is generated.
 
 ## Submission correspondence
 
+The workbook from `report --kind publication` uses the CMPB submission's titles, display
+labels and scope notes. Notes that describe the recorded results do not replace the scope
+in computed exports. Workbook presentation does not change the CSVs or archived evidence.
+
 The CMPB workbook contains 100 sections (15,853 rows in the recorded evidence, including
 the declared S20.7 alias). Its S22.1 presentation omits the planned gene-count field
 used by the figure code; that field remains in the CSV. The original main-table and
