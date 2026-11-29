@@ -1,13 +1,18 @@
 """Render the CSV section frames with CMPB workbook presentation text."""
+from collections import defaultdict
 import json
 import math
 from pathlib import Path
+from textwrap import wrap as wrap_text
 
 import numpy as np
 import pandas as pd
 
 
 FILENAME = 'Supplementary_Tables.xlsx'
+CATALOGUE_WIDTHS = (11, 12, 12, 11, 11, 78)
+HEADER_FILL = 'FFE8F1F7'
+HEADER_INK = 'FF244259'
 TITLES = (
     'Resources and eligibility', 'Human discovery-associated coefficients', 'Human threshold transitions',
     'Paired coefficient changes', 'Age and quality diagnostics', 'Quality-model variants',
@@ -85,9 +90,22 @@ def section_scope(entry, frame):
     return scope
 
 
+def fit_wrapped_rows(sheet, text_cells, widths):
+    for cell in text_cells:
+        capacity = widths[cell.column] - 2
+        value = cell.value
+        if len(value) <= capacity and '\n' not in value:
+            continue
+        lines = sum(max(1, len(wrap_text(line, capacity, break_on_hyphens=False)))
+                    for line in value.split('\n'))
+        if lines > 1:
+            row = sheet.row_dimensions[cell.row]
+            row.height = max(row.height or 18, min(409, 4 + 13 * lines))
+
+
 def write_workbook(path, sections, entries, *, recorded_evidence=False):
     from openpyxl import Workbook
-    from openpyxl.styles import Alignment, Font
+    from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
 
     text = json.loads(Path(__file__).with_name('cmpb_workbook_text.json').read_text(encoding='utf-8'))
@@ -96,26 +114,41 @@ def write_workbook(path, sections, entries, *, recorded_evidence=False):
     wb = Workbook()
     cat = wb.active
     cat.title = 'Catalogue'
-    bold = Font(name='Calibri', bold=True)
+    body = Font(name='Arial', size=10)
+    bold = Font(name='Arial', size=10, bold=True)
+    heading = Font(name='Arial', size=14, bold=True)
+    column_font = Font(name='Arial', size=10, bold=True, color=HEADER_INK)
+    column_fill = PatternFill(fill_type='solid', fgColor=HEADER_FILL)
     wrap = Alignment(vertical='center', wrap_text=True)
-    cat['A1'] = 'Supplementary Tables S1-S23'
-    cat['A1'].font = bold
+    align = Alignment(vertical='center')
+    text_cells = defaultdict(list)
+    widths = {cat.title: dict(enumerate(CATALOGUE_WIDTHS, 1))}
+    cat.sheet_format.defaultRowHeight = 18
+    cat.sheet_view.showGridLines = False
+    cat['A1'] = 'Supplementary Tables S1\u2013S23'
+    cat['A1'].font = heading
+    cat.row_dimensions[1].height = 26
     cat.append([])
     cat['A2'] = CATALOGUE_GUIDE
+    cat['A2'].font = body
     cat.append(('Section', 'Worksheet', 'Header row', 'Records', 'Columns', 'Scope'))
     for c in cat[3]:
-        c.font = bold
-    for j, width in enumerate((13, 15, 14, 12, 12, 95), 1):
-        cat.column_dimensions[get_column_letter(j)].width = width
+        c.font, c.fill, c.alignment = column_font, column_fill, align
+    cat.row_dimensions[3].height = 23
     cat.freeze_panes = 'A4'
     next_row = {}
     for n, title in enumerate(TITLES, 1):
         sheet = wb.create_sheet(f'S{n:02d}')
+        widths[sheet.title] = {}
+        sheet.sheet_format.defaultRowHeight = 18
+        sheet.sheet_view.showGridLines = False
         sheet['A1'] = f'Table S{n} {title}'
-        sheet['A1'].font = bold
+        sheet['A1'].font = heading
+        sheet.row_dimensions[1].height = 26
         sheet['A2'] = ('Blank numeric cells represent unavailable values.' if n < 22 else
                        'Rates are proportions; all paired differences are null. Planned and retained families are separate.')
-        sheet.freeze_panes = 'A4'
+        sheet['A2'].font = body
+        sheet.freeze_panes = 'C6'
         next_row[sheet.title] = 4
     for entry in sorted(entries, key=lambda e: tuple(map(int, e['id'][1:].split('.')))):
         key = entry['id']
@@ -124,17 +157,19 @@ def write_workbook(path, sections, entries, *, recorded_evidence=False):
         if key == 'S22.1':
             f = f.drop(columns='genes')
         sh = wb[f"S{int(key[1:].split('.')[0]):02d}"]
+        sheet_widths = widths[sh.title]
         start = next_row[sh.title]
         sh.cell(start, 1, key).font = bold
         if key in NOTES:
             sh['A3'] = key + ': ' + NOTES[key][1]
+            sh['A3'].font = body
         labels = text['cell_labels'].get(key, {})
         for j, col in enumerate(f.columns, 1):
             c = sh.cell(start+1, j, col)
-            c.font, c.alignment = bold, wrap
-            dim = sh.column_dimensions[get_column_letter(j)]
-            dim.width = max(dim.width, min(55, len(col)+3), 20 if j == 1 else 13)
-        sh.row_dimensions[start+1].height = 31
+            c.font, c.fill, c.alignment = column_font, column_fill, wrap
+            text_cells[sh.title].append(c)
+            sheet_widths[j] = max(sheet_widths.get(j, 13), min(23, len(col) + 3))
+        sh.row_dimensions[start+1].height = 23
         for i, row in enumerate(f.itertuples(index=False, name=None), start+2):
             for j, v in enumerate(row, 1):
                 if pd.isna(v):
@@ -144,15 +179,29 @@ def write_workbook(path, sections, entries, *, recorded_evidence=False):
                 if isinstance(displayed, str) and column in labels:
                     displayed = labels[column].get(displayed, displayed)
                 c = sh.cell(i, j, displayed)
+                c.font = body
                 if isinstance(displayed, str):
                     c.data_type = 's'
+                    c.alignment = wrap
+                    text_cells[sh.title].append(c)
+                    sheet_widths[j] = max(sheet_widths[j], min(42, len(displayed) + 3))
+                else:
+                    c.alignment = align
                 if key == 'S11.7' and j == 5:
                     c.number_format = '0.00%'
         scope = scopes[key] if key in scopes else EXAMPLE_SCOPES.get(key, section_scope(entry, f))
         cat.append((key, sh.title, start+1, len(f), len(f.columns), scope))
-        cat.cell(cat.max_row, 6).alignment = wrap
-        cat.row_dimensions[cat.max_row].height = 42
+        for c in cat[cat.max_row]:
+            c.font, c.alignment = body, align
+        c = cat.cell(cat.max_row, 6)
+        c.alignment = wrap
+        text_cells[cat.title].append(c)
         next_row[sh.title] = start + len(f) + 4
     cat.auto_filter.ref = f'A3:F{cat.max_row}'
+    for sheet in wb:
+        sheet_widths = widths[sheet.title]
+        for j, width in sheet_widths.items():
+            sheet.column_dimensions[get_column_letter(j)].width = width
+        fit_wrapped_rows(sheet, text_cells[sheet.title], sheet_widths)
     wb.save(path)
     wb.close()
