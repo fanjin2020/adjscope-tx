@@ -1,0 +1,141 @@
+{
+  "recorded_scopes": {
+    "S1.1": "Eligibility of astrocyte and endothelial profiles in the P and V fractions of GSE222007, including the cell threshold and eligible donor counts.",
+    "S1.2": "Twelve public resources with analysis role, relationship to other resources, source accession and input specification.",
+    "S2.1": "All 46 records significant in either arm after BH correction over the 17,064 planned positions; q values are from that family.",
+    "S3.1": "Coefficient magnitudes, changes and SE ratios by contrast and subset: all testable records, sign reversals and baseline-significant records.",
+    "S3.2": "The 40 baseline-significant clinical-status records with baseline and quality-adjusted estimates, joint q values, paired difference and SE ratio (Fig. 2; main text 3.1).",
+    "S3.3": "Per cell context: planned, available, baseline-significant and quality-adjusted-significant clinical-status tests (24 contexts).",
+    "S3.5": "Joint BH q-value bins for the 40 baseline discoveries in both fits, before and after tissue-quality adjustment (Fig. 2c).",
+    "S3.6": "BH re-application with fixed fits by correction scope and model: planned, available and significant counts, and how many of the original 40 baseline discoveries remain significant (main text 3.1; Fig. 3).",
+    "S4.1": "Paired coefficient differences for the 40 baseline-significant clinical-status records and every record meeting the 5% BH threshold with model-based or HC3 variance (105 records; q values from the 17,064-position paired families).",
+    "S4.2": "Clinical-status comparisons by cell context: counts and separate medians and quartiles of the log absolute coefficient ratio and the negative log SE ratio (Fig. S6).",
+    "S4.4": "The 40 baseline-significant records: baseline and extended coefficients and SEs, joint q values, log coefficient and SE contributions and change in log |t| (Fig. S10).",
+    "S5.1": "GSE118553 regional panels: direction agreement and regional/joint BH threshold retention under age-range restriction and quadratic-age adjustment, by region and model (Section S7).",
+    "S5.2": "Age, pathology and three tissue-quality measures by clinical group: mean, SD, median, quartiles, standardized mean difference and donor-bootstrap interval for the mean difference.",
+    "S5.3": "Sex counts by clinical group in the 80 SEA-AD donors (48 female, 32 male).",
+    "S5.4": "Associations of PMI, RIN and pH with clinical status and Braak stage in 80 donors; BH correction across six tests.",
+    "S5.5": "Donor-level covariates for the 80 SEA-AD donors (age, sex, pathology, PMI, RIN, pH, clinical group); source table for S5.2\u2013S5.4 and Fig. S1.",
+    "S6.1": "Fourteen association summaries across three model variants, by model arm and contrast, using the same count inputs.",
+    "S6.2": "Eight combinations of weight policy, moderation and Braak coding, each reported for the baseline and quality-adjusted fits (16 rows).",
+    "S6.3": "Four matched paired-test variants: full-family model-based and HC3 BH crossings and their overlap, plus the subset among the 40 baseline discoveries (main text 3.1).",
+    "S6.4": "Sex counts by clinical group in SEA-AD (same 80 donors as S5.3).",
+    "S6.5": "Human model availability, donor count and eligible expression-background size in each of the 24 cell contexts.",
+    "S6.6": "Sex counts by clinical group within each of the 24 cell contexts.",
+    "S7.1": "Design geometry of the 144 human fits: n, columns, rank, residual df and scaled condition number (maximum 2.641; Section S2).",
+    "S7.2": "Predictor VIFs for the 144 human fits (maximum 2.046; Section S2).",
+    "S7.3": "Seventy-two donor designs under both uniform and fixed recovered-nucleus-gradient weights (144 rows), with design geometry, leverage and contrast variance factors.",
+    "S7.4": "The same 144 design\u2013weight combinations as S7.3, with observed residual degrees of freedom added.",
+    "S8.1": "Estimates for the three example genes across supplementary astrocyte fits, the matched-mixture sensitivity analysis and the paired astrocyte\u2013oligodendrocyte interaction; BH columns retain their stated families.",
+    "S8.2": "SEA-AD: three example genes \u00d7 three contrasts \u00d7 two fits (18 rows). Joint q values are from the 17,064-position family. Fig. S2.",
+    "S8.3": "Three example genes in the supplementary all-donor astrocyte comparison; three-gene and panel-wide q values are both reported.",
+    "S9.4": "Example genes: three genes \u00d7 twelve resource-specific comparisons (36 planned positions, four unavailable). q values follow the families defined in S9.3.",
+    "S10.1": "GSE1297 hippocampal cognition\u2013expression records: three models \u00d7 237 panel genes (147 testable per model), 711-position BH family (Section S7).",
+    "S10.2": "Six CAMERA tests of the up- and downregulated panel gene sets across three cognition models; set sizes, direction, inter-gene correlation, p values and six-test BH q values.",
+    "S11.1": "Six astrocyte\u2013comparator contrasts \u00d7 237 genes \u00d7 two count variants; BH within each variant (1,422) and jointly (2,844). Ast\u2013Oli and Ast\u2013Opc each used 19 matched donors (9 AD, 10 controls).",
+    "S11.2": "Scrublet sensitivity in 39 libraries at seeds 291 and 292 versus the primary run (seed 290): predicted fractions, simulated-doublet detectability and agreement with the primary calls.",
+    "S11.3": "SEA-AD broad-class expression associations: 9 expression contexts \u00d7 237 panel genes (2,133-position BH family).",
+    "S11.4": "Clinical-status associations of recovered-nucleus fractions for seven broad classes (seven-test BH family).",
+    "S11.6": "GSE222007 interaction records significant after doublet filtering (six records, five genes).",
+    "S11.7": "GSE222007: the three libraries with high primary-seed fractions discussed in S7. Predicted fraction is the proportion of QC-passing cells flagged by Scrublet.",
+    "S12.3": "Two optimizers for the Micos10 fit gave nearly identical coefficients and unmoderated SEs, and the same reported log-likelihood.",
+    "S12.4": "Fit availability by mouse specification and model: planned, available and failed fits.",
+    "S12.7": "Background-family BH discoveries and median fitted SE across seven model arms and six specifications (74 mice; 13,312 planned genes per fit; discovery counts in Fig. S19a).",
+    "S12.8": "Matched coefficient, SE, direction and discovery comparisons for five model pairs per specification, including cage fixed effects versus baseline and both Mundlak weight policies.",
+    "S12.9": "Design geometry for baseline, cage-fixed and Mundlak fixed-part matrices in six mouse specifications: rank, residual degrees of freedom, target information and redundant nuisance columns.",
+    "S12.10": "Genotype-coefficient agreement with cage fixed effects for augmented weighted fits using weighted or arithmetic cage means, by specification.",
+    "S12.11": "Sex counts by genotype in the mouse population (34 female, 40 male).",
+    "S13.1": "Mouse cage-fixed comparison by specification: testable genes, baseline and cage-adjusted significant counts, median SE ratio and median absolute change (joint BH over 2,844 tests).",
+    "S13.3": "All 138 ortholog-mapped panel genes testable across the 18 mouse specifications. Fig. S3a.",
+    "S13.4": "Three example genes across three cortex grouped-age fits. Read each q-value column against its within-model or joint panel family; selection is described in S5.",
+    "S14.1": "Mouse design geometry for six specifications and three branches: animal count, rank, residual degrees of freedom, residual genotype sum of squares and unit-variance factor.",
+    "S14.3": "Gene-wise SE ratio decomposition by specification: median SE ratio, unscaled (design) ratio, posterior variance ratio and shared-weight and reweighting factors (Fig. 5a, b).",
+    "S14.4": "Mouse discoveries by specification and model: BH over 1,422 tests per model or 237 per model and specification; median SE ratio, median absolute coefficient change and sign flips.",
+    "S15.3": "dream fit counts, failure and nonconvergence counts, singular and zero-variance fractions, and conditional ICC quantiles by specification and weight policy.",
+    "S15.4": "Conditional ICC and SE ratio by specification, weight policy and ICC bin (four bins; Fig. S4).",
+    "S16.1": "Design-based genotype SE ratios, observed medians and prediction/identity errors by specification; the plotted medians and quartiles are in S16.4.",
+    "S16.3": "Definitions of the SE-ratio decompositions, ICC bins and ratios, design prediction and log prediction error.",
+    "S16.4": "Design-predicted SE ratio, observed median and quartiles, and log RMSE by specification; source of the observed summaries in Fig. S7a.",
+    "S17.1": "Five-model grouped benchmark: 32 scenarios \u00d7 5 models with planned, available and non-estimable fits, bias, rejection, coverage, power and interval width (Figs. S5, S16, S17).",
+    "S17.2": "Scenario definitions of the five-model benchmark: layout, residual correlation, cage-mean shift, true genotype effect and seed.",
+    "S17.3": "Paired differences between Mundlak and each reference (baseline, cage fixed effects, common correlation or dream), with Monte Carlo SEs for performance differences.",
+    "S17.4": "Cage-fixed and Mundlak point estimates agreed to numerical precision across 120,000 paired fits (maximum absolute difference 3.61 \u00d7 10\u207b\u00b9\u2075).",
+    "S17.5": "The single non-converging dream fit (scenario s013, replicate 2,343) with its generating parameters and optimizer warnings.",
+    "S17.6": "Fit availability by model: planned, available, structurally non-estimable and numerically failed counts.",
+    "S18.1": "Two-model Gaussian benchmark: 6 designs \u00d7 2 estimators \u00d7 3 ICCs \u00d7 2 shifts \u00d7 2 true coefficients (144 rows) with bias, SE calibration, coverage and rejection (OLS t intervals).",
+    "S18.2": "Three-model Gaussian benchmark: 240 scenarios \u00d7 3 models with planned, successful and non-estimable counts, performance summaries and allocation geometry.",
+    "S19.1": "Inventory of 21 observed and candidate synthetic layouts for the grouped Gaussian benchmarks, including feasibility, mixed-cage fraction, design rank and within-cage information.",
+    "S19.2": "Design-only genotype SE ratios added to the 21-layout inventory in S19.1 where the within-cage contrast is estimable.",
+    "S19.4": "The same 21 layouts, indicating which benchmarks simulated each (five-model, three-model).",
+    "S19.5": "Four fixed layouts used in the main benchmark: baseline, fixed-effect and Mundlak sums of squares and ranks, and estimability.",
+    "S19.6": "Sample-level allocation records for the observed 74-animal layout and three synthetic 72-animal layouts (290 rows).",
+    "S20.1": "Donor-conditioned paired-test results: 72 designs \u00d7 2 weight profiles \u00d7 3 error laws \u00d7 3 mean cases \u00d7 2 tests (2,592 records) with bias, SE calibration, coverage and rejection (Figs. S8a, S11).",
+    "S20.2": "Settings for the donor-conditioned study: 2,500 draws per scenario, seed 20261005, 72 donor designs, two fixed weight profiles, three error laws and three mean cases; pointwise inference.",
+    "S20.3": "Donor-conditioned run summary: 1,296 scenarios, 6,480,000 test evaluations and zero numerical failures.",
+    "S20.4": "Donor-conditioned calibration summarized by error law, mean case and method: median and range across designs (Fig. S11).",
+    "S20.6": "General-grid design definitions: 36 fixed designs with n, correlation, leverage construction, weights, df, maximum leverage and cancellation geometry.",
+    "S20.7": "Execution settings for the general fixed-design and five-model grouped benchmarks: 5,000 repetitions and seeds 20261015 and 71004000, respectively.",
+    "S20.8": "General-grid null rejection and 95% coverage across the 30 estimable designs by error law and method: median and range (Fig. S18).",
+    "S20.9": "Count-pipeline scenario definitions: latent cage SD, cage-mean amplitude, fraction of genes with genotype effects, effect size and mean affected fraction.",
+    "S20.10": "Count-pipeline performance by scenario and model (200 datasets each): FDR, power, coverage, availability and bias with Monte Carlo intervals (Fig. 4; Section S4).",
+    "S20.11": "Paired method differences in the count pipeline: FDP, power, coverage and availability differences with Monte Carlo SEs and intervals.",
+    "S20.15": "The 133 unavailable gene\u2013dataset\u2013model positions in the count pipeline with status.",
+    "S23.4": "False discovery events per million available tests by expression stratum, pooled across six scenarios for same-count, design-specific HC3; dataset-level FDR is reported in S23.1.",
+    "S23.5": "HC3 variance geometry in six fixed Gaussian controls: moment-equivalent variance degrees of freedom and the residual t-reference degrees of freedom actually used, reported side by side."
+  },
+  "cell_labels": {
+    "S11.1": {
+      "reason": {
+        "shared labels;fixed automatic filter;not doublet truth": "matched_labels;automatic_filter"
+      },
+      "scope": {
+        "post_selection_sensitivity_not_independent_validation": "post_selection_cell_class_check"
+      }
+    },
+    "S11.6": {
+      "reason": {
+        "shared labels;fixed automatic filter;not doublet truth": "matched_labels;automatic_filter"
+      },
+      "scope": {
+        "post_selection_sensitivity_not_independent_validation": "post_selection_cell_class_check"
+      }
+    },
+    "S12.2": {
+      "message": {
+        "Error: (\u7531\u8b66\u544a\u8f6c\u6362\u6210)Model failed to converge with 1 negative eigenvalue: -5.9e-04\n": "Error (raised from warning): Model failed to converge with 1 negative eigenvalue: -5.9e-04"
+      }
+    },
+    "S18.1": {
+      "error_scope": {
+        "pointwise_not_FDR": "pointwise"
+      },
+      "simulation": {
+        "Gaussian_design_only_not_limma": "Gaussian_fixed_design"
+      }
+    },
+    "S8.1": {
+      "scope": {
+        "primary_external_followup_not_independence_certification": "primary_external_followup"
+      }
+    },
+    "S8.3": {
+      "scope": {
+        "primary_external_followup_not_independence_certification": "primary_external_followup"
+      }
+    },
+    "S9.3": {
+      "definition": {
+        "Main-effect sign comparison, not replication evidence; missing for interactions, unavailable estimates or unknown discovery directions": "Sign agreement with the panel-source main effect; missing for interactions, unavailable estimates or unknown discovery directions",
+        "Prespecified primary comparison, not independence certification": "Primary comparison designated for each resource"
+      }
+    },
+    "S9.4": {
+      "analysis_role": {
+        "exploratory_hypothesis_generating_not_confirmatory_validation": "descriptive_example"
+      },
+      "primary_task_meaning": {
+        "locked_multiplicity_slot_not_validation_eligibility": "reserved_slot_in_36_position_family_S9.3"
+      }
+    }
+  }
+}

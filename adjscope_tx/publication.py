@@ -308,7 +308,8 @@ def write_bundle(provider, output):
                 filename = 'tables/Table'+key+'.csv'
                 frame.to_csv(staging/filename, index=False)
                 record('main_table', key, frame, filename, scope='Main manuscript; derived from the same exported sections')
-            supplement.write_workbook(staging/supplement.FILENAME, sections, SCHEMA['tables'])
+            supplement.write_workbook(staging/supplement.FILENAME, sections, SCHEMA['tables'],
+                                      recorded_evidence=provider.kind == Snapshot.kind)
             manifest.append(dict(kind='workbook', id='supplement', file=supplement.FILENAME,
                 rows=sum(map(len, sections.values())), sha256=sha256(staging/supplement.FILENAME),
                 source=provider.kind, scope='CMPB supplementary Tables S1-S23, including declared section aliases'))

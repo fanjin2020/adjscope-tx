@@ -46,7 +46,8 @@ def main():
     print('Verified',len(tables),'archived sections +',len(added),'CMPB sections',
           f'({sum(map(len,added))} additional records);',len(inputs),'figure inputs')
     print('Held-out: 16 eligible, 8 unsupported, 8 structurally non-estimable')
-    print('Figures: 10 main and 15 supplementary; no model fitting performed')
+    print('Figure layouts (not rendered): archive 10 main / 15 supplementary; CMPB 6 main / 20 supplementary')
+    print('No model fitting performed')
 
 
 if __name__=='__main__':main()

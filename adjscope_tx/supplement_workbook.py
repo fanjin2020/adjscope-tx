@@ -1,6 +1,7 @@
-"""Render the same section frames used for the CSVs as the submission workbook."""
+"""Render the CSV section frames with CMPB workbook presentation text."""
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -13,9 +14,9 @@ TITLES = (
     'Human design diagnostics', 'Astrocyte candidate estimates', 'Supplementary resource focal estimates',
     'Cognition associations', 'Cell-class and mixture checks', 'Mouse model summaries',
     'Mouse consistency and examples', 'Mouse precision decomposition', 'Cage variance and precision',
-    'Design approximation checks', 'Five-model grouped-data simulation', 'Supplementary simulations',
+    'Design-based prediction of precision costs', 'Five-model grouped-data simulation', 'Supplementary simulations',
     'Cage allocation geometry', 'Paired-test and count-pipeline calibration', 'Design-geometry benchmark',
-    'Complete count calibration of paired differences', 'Extreme-tail controls and variance geometry',
+    'Complete count calibration of paired differences', 'Weight and response controls and variance geometry',
 )
 NOTES = {
     'S11.1': ('Ast\u2013Oli and Ast\u2013Opc each used 19 matched donors (9 AD, 10 controls).',
@@ -28,7 +29,8 @@ NOTES = {
               'BH correction covers 1,422 planned tests per model or 237 per model and specification.'),
 }
 
-CATALOGUE_GUIDE = ('Primary human panel results: S2-S4. Post hoc gene examples: S8, S9.4 and S13.4. '
+CATALOGUE_GUIDE = ('Primary human panel results: S2\u2013S4. Example genes (selected after inspection; descriptive): '
+                   'S8, S9.4 and S13.4. '
                    'See Scope for each testing family.')
 EXAMPLE_SCOPES = {
     'S8.1': 'Post hoc examples: GFAP, GSDMD and IGFBP5 across the designated supplementary astrocyte and comparator fits. BH columns retain their stated families.',
@@ -83,11 +85,14 @@ def section_scope(entry, frame):
     return scope
 
 
-def write_workbook(path, sections, entries):
+def write_workbook(path, sections, entries, *, recorded_evidence=False):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
     from openpyxl.utils import get_column_letter
 
+    text = json.loads(Path(__file__).with_name('cmpb_workbook_text.json').read_text(encoding='utf-8'))
+    # Submission scope notes can refer to counts observed in the recorded fits.
+    scopes = text['recorded_scopes'] if recorded_evidence else {}
     wb = Workbook()
     cat = wb.active
     cat.title = 'Catalogue'
@@ -123,6 +128,7 @@ def write_workbook(path, sections, entries):
         sh.cell(start, 1, key).font = bold
         if key in NOTES:
             sh['A3'] = key + ': ' + NOTES[key][1]
+        labels = text['cell_labels'].get(key, {})
         for j, col in enumerate(f.columns, 1):
             c = sh.cell(start+1, j, col)
             c.font, c.alignment = bold, wrap
@@ -133,13 +139,16 @@ def write_workbook(path, sections, entries):
             for j, v in enumerate(row, 1):
                 if pd.isna(v):
                     continue
-                displayed = workbook_value(key, f.columns[j-1], v)
+                column = f.columns[j-1]
+                displayed = workbook_value(key, column, v)
+                if isinstance(displayed, str) and column in labels:
+                    displayed = labels[column].get(displayed, displayed)
                 c = sh.cell(i, j, displayed)
                 if isinstance(displayed, str):
                     c.data_type = 's'
                 if key == 'S11.7' and j == 5:
                     c.number_format = '0.00%'
-        scope = EXAMPLE_SCOPES.get(key, section_scope(entry, f))
+        scope = scopes[key] if key in scopes else EXAMPLE_SCOPES.get(key, section_scope(entry, f))
         cat.append((key, sh.title, start+1, len(f), len(f.columns), scope))
         cat.cell(cat.max_row, 6).alignment = wrap
         cat.row_dimensions[cat.max_row].height = 42
