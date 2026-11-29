@@ -86,7 +86,7 @@ def fig2(D):
     h,s=D.h,D.sel
     f=Plate(2,408)
     f.section(16,18,'a','Joint BH threshold crossings')
-    f.section(279,18,'b','Paired dementia coefficients')
+    f.section(279,18,'b','Dementia coefficient comparison')
     f.key(20,37,'Base','o',BLUE,True);f.key(95,37,'Quality adjusted','D',TEAL)
     f.text(279,37,f'{len(h):,} testable gene–context records',8,SUB)
     qa=f.axes(25,65,213,171)
@@ -160,7 +160,7 @@ def fig3(D):
     f.foot('Counts in a sum discoveries across partitions; b follows the same baseline records. Table S3.6.')
     return f
 
-MODEL_NAMES=['Random intercept (dream)','Cage fixed effects','Mundlak','No cage','Common correlation']
+MODEL_NAMES=['Random intercept (dream)','Cage fixed effects','Mundlak','No cage','Common within-cage correlation']
 SPEC_NAMES=['Continuous age','Grouped age','Grouped age + slide']*2
 
 def fig4(D):
@@ -355,7 +355,7 @@ def main():
     out=separate_output(args.out,args.source)
     minimum=9.
     framework=here/'framework.pdf'
-    if sha256(framework)!='60d49fcc3283ad61e91cdce61b14c3fe96fe447a3315c628cd29e2a6c4b9bc4c':
+    if sha256(framework)!='662ac5d39e85f1c12afde8d93c752c920877a631090c5aeac57f8360b114db5f':
         p.error('The original Figure 1 artwork changed.')
     if out.exists():p.error('Use a new output directory. Existing figures are never overwritten.')
     out.parent.mkdir(parents=True,exist_ok=True)
