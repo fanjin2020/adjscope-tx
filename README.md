@@ -6,7 +6,8 @@ Computation, manuscript CSV export and figure rendering share one publication sc
 
 ## Start here
 
-- **Use your own data:** [Python API and CSV commands](#reuse-the-diagnostics).
+- **Use your own data:** [English quickstart](docs/QUICKSTART.md) with a runnable
+  Python example, CSV inputs, and guidance on reading the results.
   Design diagnostics and paired comparisons of normalized expression do not require R.
 - **Check the paper's results:** [Replay the recorded evidence](#replay-the-recorded-manuscript-evidence)
   without downloading study data or refitting models.
@@ -182,7 +183,8 @@ crossings. HC3 crossings are not presented as calibrated discoveries.
 CLI commands `design` and `compare` accept CSVs with unique sample_id values.
 Numeric covariates must be encoded explicitly. See --help for arguments.
 Design geometry describes information and estimability, not a design-only FDR guarantee.
-See the [worked example and CSV schemas](docs/QUICKSTART_CN.md#跑一个完整的-python-示例).
+See the [worked Python example](docs/QUICKSTART.md#run-a-complete-python-example)
+and the [CSV file formats](docs/QUICKSTART.md#use-your-own-csv-files).
 
 ## Tests and modules
 
