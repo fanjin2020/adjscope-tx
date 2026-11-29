@@ -238,10 +238,21 @@ class FrameworkTests(unittest.TestCase):
         wb=load_workbook(path,read_only=True)
         try:
             self.assertEqual(wb.sheetnames,['Catalogue']+[f'S{n:02d}' for n in range(1,24)])
-            catalog={r[0]:r[1:5] for r in wb['Catalogue'].iter_rows(min_row=4,max_col=6,values_only=True)}
+            entries=list(wb['Catalogue'].iter_rows(min_row=4,max_col=6,values_only=True))
+            catalog={r[0]:r[1:5] for r in entries}
+            scopes={r[0]:r[5] for r in entries}
             self.assertEqual(catalog['S9.5'],('S09',57,2,7))
             self.assertEqual(catalog['S11.7'],('S11',5093,3,5))
             self.assertEqual(catalog['S22.1'],('S22',5,96,20))
+            self.assertIn('selected after inspection; descriptive',wb['Catalogue']['A2'].value)
+            self.assertIn('17,064 planned positions',scopes['S2.1'])
+            self.assertIn('three libraries with high primary-seed fractions',scopes['S11.7'])
+            self.assertNotIn('S20.17',scopes['S20.7'])
+            sh,header,_,cols=catalog['S18.1']
+            names,row=wb[sh].iter_rows(min_row=header,max_row=header+1,max_col=cols,values_only=True)
+            self.assertEqual(row[names.index('error_scope')],'pointwise')
+            self.assertEqual(row[names.index('simulation')],'Gaussian_fixed_design')
+            self.assertEqual(bundle.read('table','S18.1').error_scope.iloc[0],'pointwise_not_FDR')
             from adjscope_tx.supplement_workbook import workbook_value
             self.assertEqual(workbook_value('S2.1','base_significant',False),'False')
             self.assertEqual(workbook_value('S6.5','available',True),'TRUE')
@@ -265,6 +276,19 @@ class FrameworkTests(unittest.TestCase):
             f.write(b'tampered')
         with self.assertRaisesRegex(ValueError,'workbook changed'):
             Bundle(output).verify()
+
+    def test_computed_workbook_keeps_its_own_scope(self):
+        import pandas as pd
+        from openpyxl import load_workbook
+        from adjscope_tx.supplement_workbook import write_workbook
+        path=self.root/'computed.xlsx'
+        scope='Sex counts in the calculated donor collection.'
+        write_workbook(path,{'S5.3':pd.DataFrame({'n':[7]})},[{'id':'S5.3','scope':scope}])
+        wb=load_workbook(path,read_only=True)
+        try:
+            self.assertEqual(wb['Catalogue']['F4'].value,scope)
+        finally:
+            wb.close()
 
     def test_relative_paths_are_resolved_before_subprocess_changes_directory(self):
         c=workflow.WorkflowConfig(self.root/'planned',stages=('design',),data_work=Path('prepared'),

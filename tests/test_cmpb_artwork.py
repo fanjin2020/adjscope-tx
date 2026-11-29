@@ -11,7 +11,7 @@ class CMPBArtworkTests(unittest.TestCase):
     def test_opt_in_keeps_archive_default(self):
         self.assertEqual(cli.parser().parse_args(self.options).layout, 'archive')
         self.assertEqual(sha256(ROOT/'artwork/cmpb/framework.pdf'),
-                         '60d49fcc3283ad61e91cdce61b14c3fe96fe447a3315c628cd29e2a6c4b9bc4c')
+                         '662ac5d39e85f1c12afde8d93c752c920877a631090c5aeac57f8360b114db5f')
 
     def test_separate_interpreter_and_error_propagation(self):
         with patch.object(cli.subprocess, 'run') as run:
