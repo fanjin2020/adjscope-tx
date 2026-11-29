@@ -244,10 +244,16 @@ class FrameworkTests(unittest.TestCase):
             self.assertEqual(catalog['S9.5'],('S09',57,2,7))
             self.assertEqual(catalog['S11.7'],('S11',5093,3,5))
             self.assertEqual(catalog['S22.1'],('S22',5,96,20))
+            self.assertEqual(wb['Catalogue']['A1'].value,'Supplementary Tables S1\u2013S23')
             self.assertIn('selected after inspection; descriptive',wb['Catalogue']['A2'].value)
             self.assertIn('17,064 planned positions',scopes['S2.1'])
-            self.assertIn('three libraries with high primary-seed fractions',scopes['S11.7'])
+            self.assertIn('shared or design-specific weights',scopes['S6.3'])
+            self.assertIn('three libraries with high predicted doublet fractions in the primary run',scopes['S11.7'])
             self.assertNotIn('S20.17',scopes['S20.7'])
+            self.assertIn('reported for all five models',scopes['S21.4'])
+            self.assertIn('are reported where available',scopes['S21.4'])
+            self.assertEqual(wb['Catalogue']['A3'].fill.fgColor.rgb,'FFE8F1F7')
+            self.assertEqual(wb['S21']['A5'].fill.fgColor.rgb,'FFE8F1F7')
             sh,header,_,cols=catalog['S18.1']
             names,row=wb[sh].iter_rows(min_row=header,max_row=header+1,max_col=cols,values_only=True)
             self.assertEqual(row[names.index('error_scope')],'pointwise')
@@ -283,10 +289,19 @@ class FrameworkTests(unittest.TestCase):
         from adjscope_tx.supplement_workbook import write_workbook
         path=self.root/'computed.xlsx'
         scope='Sex counts in the calculated donor collection.'
-        write_workbook(path,{'S5.3':pd.DataFrame({'n':[7]})},[{'id':'S5.3','scope':scope}])
-        wb=load_workbook(path,read_only=True)
+        note='A longer description remains readable when it wraps within a compact column.'
+        write_workbook(path,{'S5.3':pd.DataFrame({'n':[7], 'description':[note]})},
+                       [{'id':'S5.3','scope':scope}])
+        wb=load_workbook(path)
         try:
             self.assertEqual(wb['Catalogue']['F4'].value,scope)
+            sh=wb['S05']
+            self.assertEqual(sh['A6'].value,7)
+            self.assertEqual(sh['B6'].value,note)
+            self.assertEqual(sh.sheet_format.defaultRowHeight,18)
+            self.assertLessEqual(sh.column_dimensions['B'].width,42)
+            self.assertGreater(sh.row_dimensions[6].height,18)
+            self.assertTrue(sh['B6'].alignment.wrap_text)
         finally:
             wb.close()
 
