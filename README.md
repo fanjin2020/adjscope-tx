@@ -13,6 +13,13 @@ Computation, manuscript CSV export and figure rendering share one publication sc
   without downloading study data or refitting models.
 - **中文:** [快速上手：可运行的 Python 示例、CSV 格式和输出说明](docs/QUICKSTART_CN.md).
 
+## Cite the software
+
+Use [CITATION.cff](CITATION.cff) and cite the exact software release you used,
+rather than the moving default branch. Use that release's version-specific DOI
+when available. The [v3.3.0 evidence archive](https://doi.org/10.5281/zenodo.24280400)
+remains the frozen manuscript snapshot described in `PUBLICATION_VERSION.json`.
+
 ## Compute from public inputs
 
 Use an existing Linux Python 3.12 / R 4.5.3 environment matching requirements.txt,
